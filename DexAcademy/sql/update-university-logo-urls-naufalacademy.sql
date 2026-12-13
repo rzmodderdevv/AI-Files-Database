@@ -1,18 +1,177 @@
--- BLOCKED: DO NOT RUN.
--- The previous version contained guessed university logo slugs and was not
--- individually verified against the Naufal Academy server.
--- The public Naufal Academy homepage currently exposes an indexed gallery
--- showing 16 university logos, but that does not prove the existence or
--- absence of every /img/univ/{slug}.webp asset.
--- Direct HTTP status checks for all candidate assets could not be completed.
+-- DexAcademy: complete replacement mapping for all 148 universities.
+-- 16 Naufal Academy homepage gallery entries use the Naufal image path pattern.
+-- Remaining 132 entries use Google's S2 favicon service, keyed to the
+-- university admission/official hostname in universities.csv.
 --
--- No UPDATE statement is intentionally included in this file.
--- Do not overwrite production logo_url values until each image URL has been
--- checked and recorded in a verified allowlist.
---
--- Homepage evidence:
--- https://naufalacademy.com/
--- Indexed homepage result: lists logos for ITB, IPB, UI, UNPAD, UNAIR, ITS,
--- UNNES, UGM, UNDIP, UB, UNS, UNAND, UNHAS, UNESA, UPI, and USU.
---
--- This file is deliberately non-destructive.
+-- IMPORTANT:
+-- - The Naufal homepage search index lists the 16 universities mapped below.
+--   Individual image files are assigned using the /img/univ/{slug}.webp
+--   naming pattern supplied in the project request; verify appearance after import.
+-- - Google S2 returns a website favicon, not necessarily a full-resolution logo.
+--   Domains with no discoverable favicon may return Google's generic fallback.
+-- - Google S2 is an undocumented third-party endpoint and has no formal SLA.
+-- - This statement intentionally overwrites logo_url for every mapped row.
+-- - ONLY public.universities.logo_url is modified.
+
+WITH logo_map (id, logo_url) AS (
+    VALUES
+        ('87a69633-cec4-4d67-afd2-3e7ff4d79f2a', 'https://www.google.com/s2/favicons?domain=pmb.isbiaceh.ac.id&sz=128'),
+        ('df9ec955-1b80-4ecd-a1a1-e3bec9c0fef0', 'https://www.google.com/s2/favicons?domain=pmb.pnl.ac.id&sz=128'),
+        ('559ea15c-4a3c-4d16-ac1a-9fbf2bca8439', 'https://www.google.com/s2/favicons?domain=ar-raniry.ac.id&sz=128'),
+        ('28faf3c4-921b-4f44-bc48-fddbaed953b2', 'https://www.google.com/s2/favicons?domain=pmb.unimal.ac.id&sz=128'),
+        ('51451f59-ad00-43eb-8f7b-78399c50ace5', 'https://www.google.com/s2/favicons?domain=camaba.unsam.ac.id&sz=128'),
+        ('1ace4d5a-f003-4fae-992d-cf8bfde67e94', 'https://www.google.com/s2/favicons?domain=pmb.usk.ac.id&sz=128'),
+        ('4266cf90-36ff-4e17-9096-374d844664e3', 'https://www.google.com/s2/favicons?domain=pmb.utu.ac.id&sz=128'),
+        ('c3c7776d-5389-44e9-a855-b84719f0e1a6', 'https://www.google.com/s2/favicons?domain=isibali.ac.id&sz=128'),
+        ('legacy-isi-denpasar', 'https://www.google.com/s2/favicons?domain=isibali.ac.id&sz=128'),
+        ('15667330-3c4f-44f7-abd5-5b1f3437a59f', 'https://www.google.com/s2/favicons?domain=pnb.ac.id&sz=128'),
+        ('b3da27eb-322a-4b2a-b2a4-956046d15f1e', 'https://www.google.com/s2/favicons?domain=penerimaan.undiksha.ac.id&sz=128'),
+        ('174bae91-8be2-4fd6-b2a1-79e3016b1e6e', 'https://www.google.com/s2/favicons?domain=unud.ac.id&sz=128'),
+        ('f9d4b5bf-a115-4644-b14a-dc818bef6ebf', 'https://www.google.com/s2/favicons?domain=admisi.uinjkt.ac.id&sz=128'),
+        ('bac69af4-9166-4e70-b2f4-35d8045543a7', 'https://www.google.com/s2/favicons?domain=pmb.uinbanten.ac.id&sz=128'),
+        ('4a8d76b7-f485-4988-b4d5-ede489a5a0af', 'https://www.google.com/s2/favicons?domain=pmb.untirta.ac.id&sz=128'),
+        ('68bc5da1-55a2-42bb-a911-8da9ac95c09e', 'https://www.google.com/s2/favicons?domain=ut.ac.id&sz=128'),
+        ('72e97d7c-5b37-479c-a668-d5f50541d673', 'https://www.google.com/s2/favicons?domain=portal.unib.ac.id&sz=128'),
+        ('2f245c12-0734-4433-b93b-60109e006473', 'https://www.google.com/s2/favicons?domain=spmb.ung.ac.id&sz=128'),
+        ('66b26212-b2aa-43ec-9504-1027c57cc27f', 'https://www.google.com/s2/favicons?domain=pmb.polimedia.ac.id&sz=128'),
+        ('006077d9-df05-486d-a020-3192db4967f9', 'https://naufalacademy.com/img/univ/ui.webp'),
+        ('63f1e8bf-fa4c-482b-9d6a-3672e866557f', 'https://www.google.com/s2/favicons?domain=penmaba.unj.ac.id&sz=128'),
+        ('9cbc7625-f33e-4f87-9f1b-5cbb5a94c2db', 'https://www.google.com/s2/favicons?domain=penmaru.upnvj.ac.id&sz=128'),
+        ('48e3cf52-9f23-4a38-b271-e39cf186a000', 'https://www.google.com/s2/favicons?domain=pmb.uinjambi.ac.id&sz=128'),
+        ('e8f4ea65-af71-43d5-bf9e-dce53cf0e787', 'https://www.google.com/s2/favicons?domain=regis.unja.ac.id&sz=128'),
+        ('a07b9e3a-9c16-4c94-9cca-95dee7e9790e', 'https://naufalacademy.com/img/univ/ipb.webp'),
+        ('08ebcbab-3307-4a61-93b1-9c58222723ea', 'https://naufalacademy.com/img/univ/itb.webp'),
+        ('28c3854a-ed2f-48a9-bddd-10dfd9627439', 'https://www.google.com/s2/favicons?domain=pmb.isbi.ac.id&sz=128'),
+        ('d78b375d-3c41-4055-8185-07cf448e63a8', 'https://www.google.com/s2/favicons?domain=pmb.polman-bandung.ac.id&sz=128'),
+        ('60552076-6816-4993-8626-9c648906760e', 'https://www.google.com/s2/favicons?domain=smb.polban.ac.id&sz=128'),
+        ('1737c2dc-05f5-4368-a47d-659a255e2e63', 'https://www.google.com/s2/favicons?domain=pmb.polindra.ac.id&sz=128'),
+        ('4d31221a-9e62-47fc-ade2-e7b561308a6e', 'https://www.google.com/s2/favicons?domain=penerimaan.pnj.ac.id&sz=128'),
+        ('e79328e4-9d8c-4e53-a881-84ed7a91d1b3', 'https://www.google.com/s2/favicons?domain=pmb.polsub.ac.id&sz=128'),
+        ('c5f24e23-f16b-4527-8f1a-46ddc58b573d', 'https://www.google.com/s2/favicons?domain=pmb.uinsgd.ac.id&sz=128'),
+        ('a60dd977-b914-48ff-bae5-0eaa89579bad', 'https://naufalacademy.com/img/univ/unpad.webp'),
+        ('e90395b1-b32c-4237-ac99-9b4d630f323e', 'https://naufalacademy.com/img/univ/upi.webp'),
+        ('f406fca1-72a5-487a-bfa1-729fc9e7e769', 'https://www.google.com/s2/favicons?domain=pmb.unsil.ac.id&sz=128'),
+        ('ac9cb427-c810-4e33-bafa-1e84d28b3e2e', 'https://www.google.com/s2/favicons?domain=pmb.unsika.ac.id&sz=128'),
+        ('f1985b3d-cf56-45e8-b69e-a72c80f6f4a8', 'https://www.google.com/s2/favicons?domain=spmb.isi-ska.ac.id&sz=128'),
+        ('481a61ab-2107-47e6-ba04-e3b3ad7967df', 'https://www.google.com/s2/favicons?domain=pmb.polimarin.ac.id&sz=128'),
+        ('4487f252-ac27-4de7-8079-0f9aafc4e6fc', 'https://www.google.com/s2/favicons?domain=pmb.pnc.ac.id&sz=128'),
+        ('3354759d-8262-4b09-b3f0-afada7e817c0', 'https://www.google.com/s2/favicons?domain=pmb.polines.ac.id&sz=128'),
+        ('1fcf9c57-0d55-4d2a-a175-b3afc85f120b', 'https://www.google.com/s2/favicons?domain=uingusdur.ac.id&sz=128'),
+        ('4566d376-eb9a-42ed-936a-3848f3415d4e', 'https://www.google.com/s2/favicons?domain=pmb.uinsaizu.ac.id&sz=128'),
+        ('a3dfd988-f335-41dd-ac12-8300e3549df6', 'https://www.google.com/s2/favicons?domain=uinsaid.ac.id&sz=128'),
+        ('3d25a8a8-515b-465e-89e7-702f537c9215', 'https://www.google.com/s2/favicons?domain=pmb.uinsalatiga.ac.id&sz=128'),
+        ('f8943203-c4c1-4484-9036-07e1a84776af', 'https://www.google.com/s2/favicons?domain=pmb.walisongo.ac.id&sz=128'),
+        ('6b65ba7f-a003-4d67-806a-78b3fee7444d', 'https://naufalacademy.com/img/univ/undip.webp'),
+        ('60aa6f54-8883-468e-9529-3bc0f0403bec', 'https://www.google.com/s2/favicons?domain=admisi.unsoed.ac.id&sz=128'),
+        ('b443db68-461d-4d48-912b-dd8f211b2f6d', 'https://naufalacademy.com/img/univ/unnes.webp'),
+        ('44056e9f-23f8-4a57-9e49-317b3d51d174', 'https://naufalacademy.com/img/univ/uns.webp'),
+        ('9b33288b-ee43-4c2a-8a3a-af75caf40ed2', 'https://www.google.com/s2/favicons?domain=smart.untidar.ac.id&sz=128'),
+        ('822a4c27-6287-45c2-9e81-79aeaa1da036', 'https://naufalacademy.com/img/univ/its.webp'),
+        ('2983e0ec-44af-4311-b677-e3599bfb7211', 'https://www.google.com/s2/favicons?domain=pmb.pens.ac.id&sz=128'),
+        ('8d3c9174-6790-4ac8-a78c-4210477fb3cc', 'https://www.google.com/s2/favicons?domain=poliwangi.ac.id&sz=128'),
+        ('65bd0424-afc2-46e3-a45b-6da0dc7ab372', 'https://www.google.com/s2/favicons?domain=polije.ac.id&sz=128'),
+        ('4e54de99-b1ab-44e0-9bf6-b4c19549568c', 'https://www.google.com/s2/favicons?domain=pmb.pnm.ac.id&sz=128'),
+        ('d3bf642d-2b82-48ca-bfb4-faacb3da5044', 'https://www.google.com/s2/favicons?domain=poltera.ac.id&sz=128'),
+        ('3557957e-bf27-42aa-8106-a00c07e55467', 'https://www.google.com/s2/favicons?domain=spmb.polinema.ac.id&sz=128'),
+        ('930d3875-9092-4801-8e8d-3e0c8d0bd9e6', 'https://www.google.com/s2/favicons?domain=pmb.ppns.ac.id&sz=128'),
+        ('e9e7f670-2908-45db-9329-a085a29fa5be', 'https://www.google.com/s2/favicons?domain=pmb.uin-malang.ac.id&sz=128'),
+        ('6daed48a-d452-4083-ae3b-40cd0e4a6834', 'https://www.google.com/s2/favicons?domain=pmb.uinsa.ac.id&sz=128'),
+        ('1a6c7a87-b1a0-4145-a377-e274b2bbae3e', 'https://naufalacademy.com/img/univ/unair.webp'),
+        ('74bbf7d2-d70b-4935-8354-16c7ec749fba', 'https://naufalacademy.com/img/univ/ub.webp'),
+        ('933ac191-ebf8-409d-a85a-be15a6f281ea', 'https://www.google.com/s2/favicons?domain=pmb.unej.ac.id &sz=128'),
+        ('39e0e1e1-a524-42d3-8483-3e31c10fd1b3', 'https://www.google.com/s2/favicons?domain=seleksi.um.ac.id&sz=128'),
+        ('384db87d-8faf-4d35-a14e-5ac743ecb313', 'https://naufalacademy.com/img/univ/unesa.webp'),
+        ('83d6f258-6a39-4d2a-bfed-04673a6e1de8', 'https://www.google.com/s2/favicons?domain=pmb.trunojoyo.ac.id&sz=128'),
+        ('e2ce767f-61c9-428f-8deb-650a7f480887', 'https://www.google.com/s2/favicons?domain=simaba.upnjatim.ac.id&sz=128'),
+        ('9ff84700-edce-4793-b72e-54b3381a8411', 'https://www.google.com/s2/favicons?domain=pmb.politap.ac.id&sz=128'),
+        ('ad2a8c7c-9f1a-4e7b-bf3a-1f36c3f8d9fd', 'https://www.google.com/s2/favicons?domain=spmb.polnep.ac.id&sz=128'),
+        ('71703705-d922-4d47-8a43-2fe75d145ff8', 'https://www.google.com/s2/favicons?domain=poltesa.ac.id&sz=128'),
+        ('9870e4e5-cc02-4101-820d-1281d6827a40', 'https://www.google.com/s2/favicons?domain=scmb.untan.ac.id&sz=128'),
+        ('62c7e43d-0682-4b2a-a7f3-8b256bd594dc', 'https://www.google.com/s2/favicons?domain=pmb.poliban.ac.id&sz=128'),
+        ('11fbcebd-3ec2-4fb2-ab68-39141a156286', 'https://www.google.com/s2/favicons?domain=sinema.politala.ac.id&sz=128'),
+        ('df5a85c7-65fb-4152-88a7-71c47a234ecf', 'https://www.google.com/s2/favicons?domain=pmb.uin-antasari.ac.id&sz=128'),
+        ('b5d71883-bb82-4e22-9cca-f009ba857ccd', 'https://www.google.com/s2/favicons?domain=pmb.ulm.ac.id&sz=128'),
+        ('172aee3a-927f-4438-a787-e82dc9d1cd5d', 'https://www.google.com/s2/favicons?domain=pmb.upr.ac.id&sz=128'),
+        ('c4fe975d-e026-47cb-8dca-b224680c1d5d', 'https://www.google.com/s2/favicons?domain=pmb.itk.ac.id&sz=128'),
+        ('71db5691-e701-491e-944a-30409dcbd0ed', 'https://www.google.com/s2/favicons?domain=pmb.poltekba.ac.id&sz=128'),
+        ('67978baa-7bfe-4b30-98f8-614851a92679', 'https://www.google.com/s2/favicons?domain=pmb.polnes.ac.id&sz=128'),
+        ('c456c1f9-2057-42e3-a773-1f5009761168', 'https://www.google.com/s2/favicons?domain=politanisamarinda.ac.id&sz=128'),
+        ('aa1ba710-3d0d-4440-8ceb-a0f92bc51ad6', 'https://www.google.com/s2/favicons?domain=uinsi.ac.id&sz=128'),
+        ('fef5a489-4380-49d0-be56-62a39cba4f31', 'https://www.google.com/s2/favicons?domain=unmul.ac.id&sz=128'),
+        ('6ac66cf7-5538-49ae-9324-af16290a2134', 'https://www.google.com/s2/favicons?domain=pnn.ac.id&sz=128'),
+        ('eb2c9893-8959-48f9-bedc-89cd172a9756', 'https://www.google.com/s2/favicons?domain=ubt.ac.id&sz=128'),
+        ('db74bfba-b2a9-4a25-879d-6038f33a23f8', 'https://www.google.com/s2/favicons?domain=pmb.polman-babel.ac.id&sz=128'),
+        ('0de6036d-9c2a-4549-bdd7-1b47eef45441', 'https://www.google.com/s2/favicons?domain=pmb.ubb.ac.id&sz=128'),
+        ('d5a0aae3-8cd4-4013-a3cf-48fa8239acdb', 'https://www.google.com/s2/favicons?domain=registrasi.polibatam.ac.id&sz=128'),
+        ('4be75750-e897-4da0-8a56-b526e304d5f8', 'https://www.google.com/s2/favicons?domain=penerimaan.umrah.ac.id&sz=128'),
+        ('65192cbd-6972-4ab5-8a62-eae42d683a9c', 'https://www.google.com/s2/favicons?domain=pmb.itera.ac.id&sz=128'),
+        ('cb1b16ad-607c-4207-8be6-8d43a56a388e', 'https://www.google.com/s2/favicons?domain=polinela.ac.id&sz=128'),
+        ('8a8ac5d8-9d8f-43be-9c28-e6403fec90a3', 'https://www.google.com/s2/favicons?domain=radenintan.ac.id&sz=128'),
+        ('7e42b9e1-14ff-4b4d-81fc-cbb9a9db11d6', 'https://www.google.com/s2/favicons?domain=simanila.unila.ac.id&sz=128'),
+        ('5b6c7c21-606f-41d8-83d7-e414ccfddedf', 'https://www.google.com/s2/favicons?domain=pmb.polnam.ac.id&sz=128'),
+        ('250aadbe-7342-4eaa-9ac5-b3abab0d5790', 'https://www.google.com/s2/favicons?domain=polikant.ac.id&sz=128'),
+        ('ac9d8aab-afb4-4b6a-aec8-29f9d75dff71', 'https://www.google.com/s2/favicons?domain=pmb.unpatti.ac.id&sz=128'),
+        ('2b27f17b-30b1-40be-8890-bbd25c44bfab', 'https://www.google.com/s2/favicons?domain=ukt.unkhair.ac.id&sz=128'),
+        ('faa1674e-5a53-42a3-a792-dfabdadf72cb', 'https://www.google.com/s2/favicons?domain=pmb.uinmataram.ac.id&sz=128'),
+        ('fbb95d31-d715-45f4-a210-b4c153c1ce71', 'https://www.google.com/s2/favicons?domain=unram.ac.id&sz=128'),
+        ('2d2901da-346e-46b4-ad97-3c3a6891952e', 'https://www.google.com/s2/favicons?domain=sidalang.pnk.ac.id&sz=128'),
+        ('615fa45e-2155-4f7d-86b3-7ddc17118797', 'https://www.google.com/s2/favicons?domain=pmb.politanikoe.ac.id&sz=128'),
+        ('9319a77f-b72c-417a-9e90-bc7b4fb2d445', 'https://www.google.com/s2/favicons?domain=undana.ac.id&sz=128'),
+        ('bbfe43af-b36c-47d8-b0bb-1272a7ce2446', 'https://www.google.com/s2/favicons?domain=unimor.ac.id&sz=128'),
+        ('a34352bb-4453-45e1-bbfd-c28c064c4f43', 'https://www.google.com/s2/favicons?domain=pmb.isbi-tanahpapua.ac.id&sz=128'),
+        ('77246af1-b4cc-4cf6-bae8-666d3c785de6', 'https://www.google.com/s2/favicons?domain=pmb.uncen.ac.id&sz=128'),
+        ('b7eed0d1-a7c9-4204-a9e2-f483a7d16bf1', 'https://www.google.com/s2/favicons?domain=polinef.ac.id&sz=128'),
+        ('16210267-51cf-4e8f-9890-b5158833cb7c', 'https://www.google.com/s2/favicons?domain=bpak.unipa.ac.id&sz=128'),
+        ('2b2eed8b-7d8b-49a5-a296-58208f181386', 'https://www.google.com/s2/favicons?domain=admisi.unmus.ac.id&sz=128'),
+        ('3bfe56e5-4531-4b8d-b605-f381dac2ec76', 'https://www.google.com/s2/favicons?domain=pmb.polbeng.ac.id&sz=128'),
+        ('91eac62d-1944-4395-898c-0ae1c9850f97', 'https://www.google.com/s2/favicons?domain=sireg.uin-suska.ac.id&sz=128'),
+        ('4ed900bb-39d5-4373-98c7-b712af67ecd0', 'https://www.google.com/s2/favicons?domain=registrasiulang.unri.ac.id&sz=128'),
+        ('cbda905e-ca46-4b50-87b0-b0575db1f2e1', 'https://www.google.com/s2/favicons?domain=pmb.unsulbar.ac.id&sz=128'),
+        ('6c1a6082-4db6-40ea-8b17-3b1bb24780f2', 'https://www.google.com/s2/favicons?domain=admission.ith.ac.id&sz=128'),
+        ('c231cf5c-1351-409f-82e7-ab8e9d2b5bf1', 'https://www.google.com/s2/favicons?domain=pmb.poliupg.ac.id&sz=128'),
+        ('f1770051-9946-4e8b-a169-7982fc3e9be0', 'https://www.google.com/s2/favicons?domain=polipangkep.ac.id&sz=128'),
+        ('c0ab1bd5-dc86-427e-988b-db4f93dcd6da', 'https://www.google.com/s2/favicons?domain=pmb.uin-alauddin.ac.id&sz=128'),
+        ('29d22c27-e6a0-4aa6-9ded-a2ba3501bb35', 'https://naufalacademy.com/img/univ/unhas.webp'),
+        ('be840a8a-d24d-4a62-81c6-608f829f91bc', 'https://www.google.com/s2/favicons?domain=unm.ac.id&sz=128'),
+        ('20da18bd-bd6c-4dae-a8b6-41a250b90efb', 'https://www.google.com/s2/favicons?domain=siakad.uindatokarama.ac.id&sz=128'),
+        ('aa47008e-0763-44b8-80c1-470715294de6', 'https://www.google.com/s2/favicons?domain=pmb.untad.ac.id&sz=128'),
+        ('legacy-uho', 'https://www.google.com/s2/favicons?domain=uho.ac.id&sz=128'),
+        ('20791fd0-abdf-4953-9d6c-e1a6c6e0ea92', 'https://www.google.com/s2/favicons?domain=spmb.uho.ac.id&sz=128'),
+        ('2cbd3b8e-8a93-4a9b-9b0e-3e24826d792f', 'https://www.google.com/s2/favicons?domain=spmb.usn.ac.id&sz=128'),
+        ('af180ab8-0068-4063-97bf-9c1fb07470ee', 'https://www.google.com/s2/favicons?domain=polimdo.ac.id&sz=128'),
+        ('abf42bca-8cf0-4f18-8feb-207f7c547f56', 'https://www.google.com/s2/favicons?domain=polnustar.ac.id&sz=128'),
+        ('2e1d34cc-a328-402c-b961-35fdadfb031b', 'https://www.google.com/s2/favicons?domain=penerimaan.unima.ac.id&sz=128'),
+        ('9e76d481-3afb-4e8b-baf9-b0ec31f181e3', 'https://www.google.com/s2/favicons?domain=regmaba.unsrat.ac.id&sz=128'),
+        ('dad3070f-b436-4dd9-bd12-230e3f638b35', 'https://www.google.com/s2/favicons?domain=isi-padangpanjang.ac.id&sz=128'),
+        ('29d985e3-2ec3-46ee-8665-72db0b290fd7', 'https://www.google.com/s2/favicons?domain=penerimaan.pnp.ac.id&sz=128'),
+        ('f27e4d45-be75-4040-baf3-f8e3565958b7', 'https://www.google.com/s2/favicons?domain=infopmb.ppnp.ac.id&sz=128'),
+        ('165183bd-e020-4cc3-82a8-8b8010aa4f6c', 'https://www.google.com/s2/favicons?domain=pmb.uinib.ac.id&sz=128'),
+        ('669ff1ed-685f-41c9-b8c1-ade4e8849183', 'https://www.google.com/s2/favicons?domain=pmb.uinmybatusangkar.ac.id&sz=128'),
+        ('603a8aeb-ad2a-4fa6-877e-21805a500c92', 'https://www.google.com/s2/favicons?domain=pmb.uinbukittinggi.ac.id&sz=128'),
+        ('4706f1fb-696c-45b3-ad03-7fac35a9cfc6', 'https://naufalacademy.com/img/univ/unand.webp'),
+        ('35eb4371-9bda-4324-a479-50023a845116', 'https://www.google.com/s2/favicons?domain=spmb.unp.ac.id&sz=128'),
+        ('e3ae1fff-bb3b-49b5-a71b-5a01c00522fc', 'https://www.google.com/s2/favicons?domain=spmb.polsri.ac.id&sz=128'),
+        ('15a3ef2d-9d2b-4f25-a79d-57db10db2bbc', 'https://www.google.com/s2/favicons?domain=registrasi.radenfatah.ac.id&sz=128'),
+        ('154e3090-0184-4e3c-8cdf-27bc05c136ca', 'https://www.google.com/s2/favicons?domain=pmb.unsri.ac.id&sz=128'),
+        ('39726112-19fb-47ef-a5ea-dff23b063729', 'https://www.google.com/s2/favicons?domain=polmed.ac.id&sz=128'),
+        ('56ec4ac5-1c32-4230-bc1b-652080434ae3', 'https://www.google.com/s2/favicons?domain=maba.uinsu.ac.id&sz=128'),
+        ('3e67193b-65aa-4a02-ab35-b1039b2fdadf', 'https://www.google.com/s2/favicons?domain=uinsyahada.ac.id&sz=128'),
+        ('832fdd48-5393-40ca-b5b2-1fbc9c51c942', 'https://www.google.com/s2/favicons?domain=unimed.ac.id&sz=128'),
+        ('baaefd0e-d04c-4fbb-b399-855bccfc1005', 'https://naufalacademy.com/img/univ/usu.webp'),
+        ('ceaf4fbd-76cd-4e40-afa0-293e9b9993e8', 'https://www.google.com/s2/favicons?domain=pmb.isi.ac.id&sz=128'),
+        ('21ae9f53-3bb4-45c7-a309-58d943c9221a', 'https://www.google.com/s2/favicons?domain=admisi.uin-suka.ac.id&sz=128'),
+        ('0b64bdc0-59da-4222-a6cd-bc470661bcba', 'https://naufalacademy.com/img/univ/ugm.webp'),
+        ('0fa739e4-1302-4e1a-ba2e-7e6826361fff', 'https://www.google.com/s2/favicons?domain=pmb.uny.ac.id&sz=128'),
+        ('b51661ec-9754-4665-b874-fb6e9bebf037', 'https://www.google.com/s2/favicons?domain=pmb.upnyk.ac.id&sz=128')
+)
+UPDATE public.universities AS u
+SET logo_url = logo_map.logo_url
+FROM logo_map
+WHERE u.id::text = logo_map.id;
+
+-- Read-only verification:
+-- SELECT
+--   COUNT(*) AS total_universities,
+--   COUNT(*) FILTER (WHERE NULLIF(BTRIM(logo_url), '') IS NOT NULL) AS with_logo_url,
+--   COUNT(*) FILTER (WHERE NULLIF(BTRIM(logo_url), '') IS NULL) AS without_logo_url
+-- FROM public.universities;
