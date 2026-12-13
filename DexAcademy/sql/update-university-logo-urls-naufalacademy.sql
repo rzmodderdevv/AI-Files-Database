@@ -1,7 +1,7 @@
--- DexAcademy: fill missing university logo_url values from Naufal Academy.
+-- DexAcademy: replace university logo_url values with Naufal Academy URLs.
 -- Catalog source: DexAcademy/catalog/universities.csv (main).
 -- This statement modifies ONLY public.universities.logo_url.
--- Existing non-empty logo_url values are preserved (DO NOTHING for those rows).
+-- Existing logo_url values (including previous Google image URLs) are intentionally overwritten for mapped rows.
 -- Asset path pattern supplied: https://naufalacademy.com/img/univ/{slug}.webp
 -- Important: slugs below are mapped from common university acronyms. Verify Naufal Academy
 -- actually hosts each asset; unlisted or differently named assets may return 404.
@@ -160,8 +160,7 @@ WITH logo_map (id, slug) AS (
 UPDATE public.universities AS u
 SET logo_url = 'https://naufalacademy.com/img/univ/' || logo_map.slug || '.webp'
 FROM logo_map
-WHERE u.id::text = logo_map.id
-  AND (u.logo_url IS NULL OR BTRIM(u.logo_url) = '');
+WHERE u.id::text = logo_map.id;
 
 -- Optional verification (read-only):
 -- SELECT COUNT(*) AS total_universities,
