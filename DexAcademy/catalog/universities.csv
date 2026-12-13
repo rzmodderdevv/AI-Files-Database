@@ -18,13 +18,13 @@ bac69af4-9166-4e70-b2f4-35d8045543a7,UIN Sultan Maulana Hasanuddin Banten,1312,B
 72e97d7c-5b37-479c-a668-d5f50541d673,Universitas Bengkulu,1161,Bengkulu,Kota Bengkulu,PTN Akademik,https://portal.unib.ac.id,
 2f245c12-0734-4433-b93b-60109e006473,Universitas Negeri Gorontalo,1752,Gorontalo,Kota Gorontalo,PTN Akademik,https://spmb.ung.ac.id/,
 66b26212-b2aa-43ec-9504-1027c57cc27f,Politeknik Negeri Media Kreatif,2422,Jakarta Raya,Kota Jakarta Selatan,PTN Vokasi,https://pmb.polimedia.ac.id/,
-006077d9-df05-486d-a020-3192db4967f9,Universitas Indonesia,1321,Jakarta Raya,Kota Jakarta Pusat,PTN Akademik,https://enrollment.ui.ac.id/,
+006077d9-df05-486d-a020-3192db4967f9,Universitas Indonesia,1321,Jakarta Raya,Kota Jakarta Pusat,PTN Akademik,https://enrollment.ui.ac.id/,https://enrollment.ui.ac.id/assets/logo-only.png
 63f1e8bf-fa4c-482b-9d6a-3672e866557f,Universitas Negeri Jakarta,1323,Jakarta Raya,Kota Jakarta Timur,PTN Akademik,http://penmaba.unj.ac.id/,
 9cbc7625-f33e-4f87-9f1b-5cbb5a94c2db,UPN Veteran Jakarta,1324,Jakarta Raya,Kota Jakarta Selatan,PTN Akademik,https://penmaru.upnvj.ac.id/,
 48e3cf52-9f23-4a38-b271-e39cf186a000,UIN Sultan Thaha Saifuddin Jambi,1152,Jambi,Kota Jambi,PTKIN,https://pmb.uinjambi.ac.id/,
 e8f4ea65-af71-43d5-bf9e-dce53cf0e787,Universitas Jambi,1151,Jambi,Kabupaten Muaro Jambi,PTN Akademik,https://regis.unja.ac.id/,
-a07b9e3a-9c16-4c94-9cca-95dee7e9790e,Institut Pertanian Bogor,1341,Jawa Barat,Kabupaten Bogor,PTN Akademik,https://registrasi.admisi.ipb.ac.id,
-08ebcbab-3307-4a61-93b1-9c58222723ea,Institut Teknologi Bandung,1332,Jawa Barat,Kota Bandung,PTN Akademik,https://admission.itb.ac.id,
+a07b9e3a-9c16-4c94-9cca-95dee7e9790e,Institut Pertanian Bogor,1341,Jawa Barat,Kabupaten Bogor,PTN Akademik,https://registrasi.admisi.ipb.ac.id,https://zonalogo.com/assets/logo-institut-pertanian-bogor-ipb-png-svg.webp
+08ebcbab-3307-4a61-93b1-9c58222723ea,Institut Teknologi Bandung,1332,Jawa Barat,Kota Bandung,PTN Akademik,https://admission.itb.ac.id,https://zonalogo.com/assets/logo-institut-teknologi-bandung-itb-png-svg.webp
 28c3854a-ed2f-48a9-bddd-10dfd9627439,ISBI Bandung,1335,Jawa Barat,Kota Bandung,PTN Akademik,https://pmb.isbi.ac.id/,
 d78b375d-3c41-4055-8185-07cf448e63a8,Politeknik Manufaktur Bandung,2432,Jawa Barat,Kota Bandung,PTN Vokasi,https://pmb.polman-bandung.ac.id/,
 60552076-6816-4993-8626-9c648906760e,Politeknik Negeri Bandung,2431,Jawa Barat,Kota Bandung,PTN Vokasi,https://smb.polban.ac.id/,
@@ -32,7 +32,7 @@ d78b375d-3c41-4055-8185-07cf448e63a8,Politeknik Manufaktur Bandung,2432,Jawa Bar
 4d31221a-9e62-47fc-ade2-e7b561308a6e,Politeknik Negeri Jakarta,2421,Jawa Barat,Kota Depok,PTN Vokasi,https://penerimaan.pnj.ac.id/,
 e79328e4-9d8c-4e53-a881-84ed7a91d1b3,Politeknik Negeri Subang,2434,Jawa Barat,Kabupaten Subang,PTN Vokasi,https://pmb.polsub.ac.id/,
 c5f24e23-f16b-4527-8f1a-46ddc58b573d,UIN Sunan Gunung Djati,1336,Jawa Barat,Kota Bandung,PTKIN,https://pmb.uinsgd.ac.id/,
-a60dd977-b914-48ff-bae5-0eaa89579bad,Universitas Padjadjaran,1333,Jawa Barat,Kabupaten Sumedang,PTN Akademik,https://smup.unpad.ac.id/,
+a60dd977-b914-48ff-bae5-0eaa89579bad,Universitas Padjadjaran,1333,Jawa Barat,Kabupaten Sumedang,PTN Akademik,https://smup.unpad.ac.id/,https://pemasaran.unpad.ac.id/images/mediashare/logoemblem_clean.png
 e90395b1-b32c-4237-ac99-9b4d630f323e,Universitas Pendidikan Indonesia,1334,Jawa Barat,Kota Bandung,PTN Akademik,https://pmb.upi.edu/,
 f406fca1-72a5-487a-bfa1-729fc9e7e769,Universitas Siliwangi,1342,Jawa Barat,Kota Tasikmalaya,PTN Akademik,https://pmb.unsil.ac.id/,
 ac9cb427-c810-4e33-bafa-1e84d28b3e2e,Universitas Singaperbangsa Karawang,1331,Jawa Barat,Kabupaten Karawang,PTN Akademik,https://pmb.unsika.ac.id/,
@@ -45,12 +45,12 @@ f1985b3d-cf56-45e8-b69e-a72c80f6f4a8,ISI Surakarta,1354,Jawa Tengah,Kota Surakar
 a3dfd988-f335-41dd-ac12-8300e3549df6,UIN Raden Mas Said Surakarta,1358,Jawa Tengah,Kabupate Sukoharjo,PTKIN,https://www.uinsaid.ac.id/,
 3d25a8a8-515b-465e-89e7-702f537c9215,UIN Salatiga,1367,Jawa Tengah,Kota Salatiga,PTKIN,https://pmb.uinsalatiga.ac.id,
 f8943203-c4c1-4484-9036-07e1a84776af,UIN Walisongo,1357,Jawa Tengah,Kota Semarang,PTKIN,https://pmb.walisongo.ac.id,
-6b65ba7f-a003-4d67-806a-78b3fee7444d,Universitas Diponegoro,1355,Jawa Tengah,Kota Semarang,PTN Akademik,https://pmb.undip.ac.id/,
+6b65ba7f-a003-4d67-806a-78b3fee7444d,Universitas Diponegoro,1355,Jawa Tengah,Kota Semarang,PTN Akademik,https://pmb.undip.ac.id/,https://zonalogo.com/assets/logo-universitas-diponegoro-undip-png-svg.webp?asset=3904
 60aa6f54-8883-468e-9529-3bc0f0403bec,Universitas Jenderal Soedirman,1351,Jawa Tengah,Kabupaten Banyumas,PTN Akademik,http://admisi.unsoed.ac.id/,
 b443db68-461d-4d48-912b-dd8f211b2f6d,Universitas Negeri Semarang,1356,Jawa Tengah,Kota Semarang,PTN Akademik,https://unnes.ac.id/admission,
 44056e9f-23f8-4a57-9e49-317b3d51d174,Universitas Sebelas Maret,1353,Jawa Tengah,Kota Surakarta,PTN Akademik,https://spmb.uns.ac.id,
 9b33288b-ee43-4c2a-8a3a-af75caf40ed2,Universitas Tidar,1352,Jawa Tengah,Kota Magelang,PTN Akademik,https://smart.untidar.ac.id,
-822a4c27-6287-45c2-9e81-79aeaa1da036,Institut Teknologi Sepuluh Nopember,1382,Jawa Timur,Kota Surabaya,PTN Akademik,https://www.its.ac.id/admission/,
+822a4c27-6287-45c2-9e81-79aeaa1da036,Institut Teknologi Sepuluh Nopember,1382,Jawa Timur,Kota Surabaya,PTN Akademik,https://www.its.ac.id/admission/,https://zonalogo.com/assets/logo-institut-teknologi-sepuluh-nopember-its-png-svg.webp
 2983e0ec-44af-4311-b677-e3599bfb7211,Politeknik Elektronika Negeri Surabaya,2482,Jawa Timur,Kota Surabaya,PTN Vokasi,https://pmb.pens.ac.id/,
 8d3c9174-6790-4ac8-a78c-4210477fb3cc,Politeknik Negeri Banyuwangi,2471,Jawa Timur,Kabupaten Banyuwangi,PTN Vokasi,https://www.poliwangi.ac.id,
 65bd0424-afc2-46e3-a45b-6da0dc7ab372,Politeknik Negeri Jember,2472,Jawa Timur,Kabupate Jember,PTN Vokasi,https://www.polije.ac.id/,
@@ -115,7 +115,7 @@ cbda905e-ca46-4b50-87b0-b0575db1f2e1,Universitas Sulawesi Barat,1741,Sulawesi Ba
 c231cf5c-1351-409f-82e7-ab8e9d2b5bf1,Politeknik Negeri Ujung Pandang,2716,Sulawesi Selatan,Kota Makassar,PTN Vokasi,https://pmb.poliupg.ac.id/pengumuman,
 f1770051-9946-4e8b-a169-7982fc3e9be0,Politeknik Pertanian Negeri Pangkajene Kepulauan,2717,Sulawesi Selatan,Kabupaten Pangkaje,PTN Vokasi,https://polipangkep.ac.id/,
 c0ab1bd5-dc86-427e-988b-db4f93dcd6da,UIN Alauddin,1713,Sulawesi Selatan,Kabupaten Gowa,PTKIN,http://pmb.uin-alauddin.ac.id/site/login,
-29d22c27-e6a0-4aa6-9ded-a2ba3501bb35,Universitas Hasanuddin,1711,Sulawesi Selatan,Kota Makassar,PTN Akademik,https://regpmb.unhas.ac.id,
+29d22c27-e6a0-4aa6-9ded-a2ba3501bb35,Universitas Hasanuddin,1711,Sulawesi Selatan,Kota Makassar,PTN Akademik,https://regpmb.unhas.ac.id,https://zonalogo.com/assets/logo-universitas-hasanuddin-unhas-png-svg.webp
 be840a8a-d24d-4a62-81c6-608f829f91bc,Universitas Negeri Makassar,1712,Sulawesi Selatan,Kota Makassar,PTN Akademik,https://unm.ac.id/info-pmb/,
 20da18bd-bd6c-4dae-a8b6-41a250b90efb,UIN Datokarama Palu,1732,Sulawesi Tengah,Kota Palu,PTKIN,https://siakad.uindatokarama.ac.id/spmbfront,
 aa47008e-0763-44b8-80c1-470715294de6,Universitas Tadulako,1731,Sulawesi Tengah,Kota Palu,PTN Akademik,https://pmb.untad.ac.id/,
@@ -144,6 +144,6 @@ e3ae1fff-bb3b-49b5-a71b-5a01c00522fc,Politeknik Negeri Sriwijaya,2271,Sumatera S
 baaefd0e-d04c-4fbb-b399-855bccfc1005,Universitas Sumatera Utara,1121,Sumatera Utara,Kota Medan,PTN Akademik,https://www.usu.ac.id/id/penerimaan,
 ceaf4fbd-76cd-4e40-afa0-293e9b9993e8,ISI Yogyakarta,1364,Yogyakarta,Kabupaten Bantul,PTN Akademik,https://pmb.isi.ac.id/,
 21ae9f53-3bb4-45c7-a309-58d943c9221a,UIN Sunan Kalijaga,1365,Yogyakarta,Kabupaten Sleman,PTKIN,https://admisi.uin-suka.ac.id/,
-0b64bdc0-59da-4222-a6cd-bc470661bcba,Universitas Gadjah Mada,1361,Yogyakarta,Kabupaten Sleman,PTN Akademik,https://admissions.ugm.ac.id,
+0b64bdc0-59da-4222-a6cd-bc470661bcba,Universitas Gadjah Mada,1361,Yogyakarta,Kabupaten Sleman,PTN Akademik,https://admissions.ugm.ac.id,https://luk.staff.ugm.ac.id/logo/UGM/Resmi/Warna.gif
 0fa739e4-1302-4e1a-ba2e-7e6826361fff,Universitas Negeri Yogyakarta,1362,Yogyakarta,Kabupaten Sleman,PTN Akademik,http://pmb.uny.ac.id,
 b51661ec-9754-4665-b874-fb6e9bebf037,UPN Veteran Yogyakarta,1363,Yogyakarta,Kabupaten Sleman,PTN Akademik,https://pmb.upnyk.ac.id/,
