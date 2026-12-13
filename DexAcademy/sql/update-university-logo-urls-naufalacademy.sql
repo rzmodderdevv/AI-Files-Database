@@ -16,7 +16,7 @@ WITH logo_map (id, slug) AS (
         ('1ace4d5a-f003-4fae-992d-cf8bfde67e94', 'usk'),
         ('4266cf90-36ff-4e17-9096-374d844664e3', 'utu'),
         ('c3c7776d-5389-44e9-a855-b84719f0e1a6', 'isibali'),
-        ('legacy-isi-denpasar', 'isidenpasar'),
+        ('legacy-isi-denpasar', 'isibali'),
         ('15667330-3c4f-44f7-abd5-5b1f3437a59f', 'pnb'),
         ('b3da27eb-322a-4b2a-b2a4-956046d15f1e', 'undiksha'),
         ('174bae91-8be2-4fd6-b2a1-79e3016b1e6e', 'unud'),
